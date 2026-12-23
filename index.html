@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weather Dashboard</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="app"><header><div><p class="eyebrow">YOUR DAILY FORECAST</p><h1>Weather Dashboard</h1></div><button id="unit" class="ghost">°C / °F</button></header>
+<form id="search"><input id="city" placeholder="Search a city, e.g. Delhi" aria-label="City name" required><button>Search</button></form>
+<p id="status" role="status">Search for a city to see its weather.</p><section id="current" class="current hidden"></section><section><h2>5-day forecast</h2><div id="forecast" class="forecast"></div></section>
+<footer>Weather data by Open-Meteo</footer></main><script src="app.js"></script></body></html>
