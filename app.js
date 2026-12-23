@@ -15,3 +15,21 @@ form.addEventListener('submit',e=>{e.preventDefault();if(cityInput.value.trim())
   recent.addEventListener('click',e=>{const name=e.target.dataset.city;if(name){cityInput.value=name;loadWeather(name);}});
   draw();
 })();
+
+(function(){
+ const button=document.createElement('button');button.type='button';button.id='use-location';button.textContent='Use my location';button.className='location-button';form.insertAdjacentElement('afterend',button);
+ const style=document.createElement('style');style.textContent='.location-button{margin:10px 0;padding:10px 14px;border-radius:10px;border:0;background:#dcecff;color:#174f8b;cursor:pointer;font:inherit}';document.head.append(style);
+ button.addEventListener('click',()=>{
+  if(!navigator.geolocation){statusEl.textContent='Location is not supported by this browser.';return;}
+  button.disabled=true;statusEl.textContent='Getting your location…';
+  navigator.geolocation.getCurrentPosition(async position=>{
+   try{
+    const {latitude,longitude}=position.coords;
+    const url='https://api.open-meteo.com/v1/forecast?latitude='+latitude+'&longitude='+longitude+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5';
+    const response=await fetch(url);if(!response.ok)throw Error('Could not load local weather.');
+    lastWeather={place:{name:'Your location',country:''},data:await response.json()};render();
+   }catch(error){statusEl.textContent=error.message;}
+   finally{button.disabled=false;}
+  },()=>{statusEl.textContent='Location permission was unavailable. You can search for a city instead.';button.disabled=false;},{timeout:10000});
+ });
+})();
