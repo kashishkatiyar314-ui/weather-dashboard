@@ -10,3 +10,9 @@
 
 ## External dependency
 Live search and forecast data require an internet connection and the Open-Meteo public API. Saved forecast fallback only works for cities previously loaded in that browser.
+
+## Verify location lookup
+
+- Use **Use my location** on a secure (HTTPS) page and allow location access.
+- Confirm the current conditions and five-day forecast load for the device location.
+- Deny location access and confirm a helpful message appears; city search should still work.
